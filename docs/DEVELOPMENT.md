@@ -144,3 +144,4 @@ git push origin v0.2.0
 - **paths-ignore**: CI skips `.github/workflows/**` and `**/*.md` changes
 - **Docker**: Multi-arch builds with distroless nonroot base
 - **Linting**: golangci-lint with project `.golangci.yml` config
+- **`deleted` stays reserved**: `status.summary.deleted` and the per-resource `deleted` status are always `0` by decision (2026-10-07). Finding undeclared live objects needs a list-and-subtract scoped by a label selector plus list RBAC, which is not worth the CRD, RBAC and engine change without a real prune-style need. If that need appears, the design is an opt-in CRD field that requires `spec.target.labelSelector` and lists only the kinds and namespaces present in the desired set.
