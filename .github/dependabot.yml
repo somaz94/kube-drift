@@ -24,6 +24,16 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # controller-runtime decides the k8s.io minor version: raising these alone
+    # breaks the build until it releases support for that minor.
+    ignore:
+      - dependency-name: "k8s.io/*"
+        update-types:
+          - version-update:semver-minor
+      # 0.21.3 needs a kube-openapi that only builds with k8s.io 0.38.
+      - dependency-name: "sigs.k8s.io/kustomize/*"
+        versions:
+          - ">=0.21.3"
     groups:
       go-minor:
         update-types:
